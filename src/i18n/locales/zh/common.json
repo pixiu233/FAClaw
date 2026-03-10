@@ -7,7 +7,8 @@
         "channels": "频道",
         "dashboard": "仪表盘",
         "settings": "设置",
-        "devConsole": "开发者控制台"
+        "devConsole": "开发者控制台",
+        "bots": "机器人"
     },
     "actions": {
         "save": "保存",

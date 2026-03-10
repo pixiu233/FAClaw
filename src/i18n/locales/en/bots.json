@@ -1,0 +1,21 @@
+{
+  "title": "Bots",
+  "subtitle": "View and manage your AI agents",
+  "refresh": "Refresh",
+  "gatewayWarning": "Gateway is not running. Some features may not work.",
+  "noBotsTitle": "No Bots Found",
+  "noBotsDesc": "You haven't created any AI agents yet. Agents will appear here once configured.",
+  "statusActive": "Active",
+  "statusInactive": "Inactive",
+  "statusUnknown": "Unknown",
+  "lastActivity": "Last activity",
+  "noDescription": "No description",
+  "never": "Never",
+  "justNow": "Just now",
+  "minutesAgo": "{{count}} min ago",
+  "hoursAgo": "{{count}} hr ago",
+  "daysAgo": "{{count}} days ago",
+  "sessions": "Sessions",
+  "tokens": "Tokens",
+  "messages": "Messages"
+}
