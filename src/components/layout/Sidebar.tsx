@@ -3,31 +3,32 @@
  * Navigation sidebar with menu items.
  * No longer fixed - sits inside the flex layout below the title bar.
  */
-import { useEffect, useState } from 'react';
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
-import {
-  Network,
-  Puzzle,
-  Clock,
-  Settings as SettingsIcon,
-  PanelLeftClose,
-  PanelLeft,
-  Plus,
-  Terminal,
-  ExternalLink,
-  Trash2,
-  Cpu,
-  LayoutDashboard,
-} from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { useSettingsStore } from '@/stores/settings';
-import { useChatStore } from '@/stores/chat';
-import { Button } from '@/components/ui/button';
+import logoSvg from '@/assets/logo.svg';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { hostApiFetch } from '@/lib/host-api';
+import { cn } from '@/lib/utils';
+import { useChatStore } from '@/stores/chat';
+import { useSettingsStore } from '@/stores/settings';
+import {
+  BotIcon,
+  Clock,
+  Cpu,
+  ExternalLink,
+  LayoutDashboard,
+  Network,
+  PanelLeft,
+  PanelLeftClose,
+  Plus,
+  Puzzle,
+  Settings as SettingsIcon,
+  Terminal,
+  Trash2,
+} from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import logoSvg from '@/assets/logo.svg';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 
 type SessionBucketKey =
   | 'today'
@@ -174,6 +175,9 @@ export function Sidebar() {
     { to: '/skills', icon: <Puzzle className="h-[18px] w-[18px]" strokeWidth={2} />, label: t('sidebar.skills') },
     { to: '/cron', icon: <Clock className="h-[18px] w-[18px]" strokeWidth={2} />, label: t('sidebar.cronTasks') },
     { to: '/dashboard', icon: <LayoutDashboard className="h-[18px] w-[18px]" strokeWidth={2} />, label: t('sidebar.dashboard') },
+    {
+      to: 'bots', icon: <BotIcon className="h-[18px] w-[18px]" strokeWidth={2} />, label: t('sidebar.bots')
+    }
   ];
 
   return (
@@ -302,16 +306,16 @@ export function Sidebar() {
         )}
 
         <NavLink
-            to="/settings"
-            className={({ isActive }) =>
-              cn(
-                'flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[14px] font-medium transition-colors',
-                'hover:bg-black/5 dark:hover:bg-white/5 text-foreground/80',
-                isActive && 'bg-black/5 dark:bg-white/10 text-foreground',
-                sidebarCollapsed ? 'justify-center px-0' : ''
-              )
-            }
-          >
+          to="/settings"
+          className={({ isActive }) =>
+            cn(
+              'flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[14px] font-medium transition-colors',
+              'hover:bg-black/5 dark:hover:bg-white/5 text-foreground/80',
+              isActive && 'bg-black/5 dark:bg-white/10 text-foreground',
+              sidebarCollapsed ? 'justify-center px-0' : ''
+            )
+          }
+        >
           {({ isActive }) => (
             <>
               <div className={cn("flex shrink-0 items-center justify-center", isActive ? "text-foreground" : "text-muted-foreground")}>

@@ -2,28 +2,31 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { PORTS } from '../utils/config';
 import { logger } from '../utils/logger';
 import type { HostApiContext } from './context';
-import { handleAppRoutes } from './routes/app';
-import { handleGatewayRoutes } from './routes/gateway';
-import { handleSettingsRoutes } from './routes/settings';
-import { handleProviderRoutes } from './routes/providers';
-import { handleChannelRoutes } from './routes/channels';
-import { handleLogRoutes } from './routes/logs';
-import { handleUsageRoutes } from './routes/usage';
-import { handleSkillRoutes } from './routes/skills';
-import { handleFileRoutes } from './routes/files';
-import { handleSessionRoutes } from './routes/sessions';
-import { handleCronRoutes } from './routes/cron';
 import { sendJson } from './route-utils';
+
+import { handleAppRoutes } from './routes/app';
+import { handleChannelRoutes } from './routes/channels';
+import { handleConfigRoutes } from './routes/config';
+import { handleCronRoutes } from './routes/cron';
+import { handleFileRoutes } from './routes/files';
+import { handleGatewayRoutes } from './routes/gateway';
+import { handleLogRoutes } from './routes/logs';
+import { handleProviderRoutes } from './routes/providers';
+import { handleSessionRoutes } from './routes/sessions';
+import { handleSettingsRoutes } from './routes/settings';
+import { handleSkillRoutes } from './routes/skills';
+import { handleUsageRoutes } from './routes/usage';
 
 type RouteHandler = (
   req: IncomingMessage,
   res: ServerResponse,
   url: URL,
-  ctx: HostApiContext,
+  ctx: HostApiContext
 ) => Promise<boolean>;
 
 const routeHandlers: RouteHandler[] = [
   handleAppRoutes,
+  handleConfigRoutes,
   handleGatewayRoutes,
   handleSettingsRoutes,
   handleProviderRoutes,
@@ -45,7 +48,10 @@ export function startHostApiServer(ctx: HostApiContext, port = PORTS.CLAWX_HOST_
           return;
         }
       }
-      sendJson(res, 404, { success: false, error: `No route for ${req.method} ${requestUrl.pathname}` });
+      sendJson(res, 404, {
+        success: false,
+        error: `No route for ${req.method} ${requestUrl.pathname}`,
+      });
     } catch (error) {
       logger.error('Host API request failed:', error);
       sendJson(res, 500, { success: false, error: String(error) });

@@ -6,8 +6,10 @@
 /**
  * Gateway connection status
  */
+export type GatewayState = 'stopped' | 'starting' | 'running' | 'error' | 'reconnecting';
+
 export interface GatewayStatus {
-  state: 'stopped' | 'starting' | 'running' | 'error' | 'reconnecting';
+  state: GatewayState;
   port: number;
   pid?: number;
   uptime?: number;

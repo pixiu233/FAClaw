@@ -2,10 +2,10 @@
  * Channels State Store
  * Manages messaging channel state
  */
-import { create } from 'zustand';
 import { hostApiFetch } from '@/lib/host-api';
-import { useGatewayStore } from './gateway';
+import { create } from 'zustand';
 import type { Channel, ChannelType } from '../types/channel';
+import { useGatewayStore } from './gateway';
 
 interface AddChannelParams {
   type: ChannelType;
@@ -56,6 +56,7 @@ export const useChannelsStore = create<ChannelsState>((set, get) => ({
           channelDefaultAccountId?: Record<string, string>;
       }>('channels.status', { probe: true });
       if (data) {
+        console.log('data',data)
         const channels: Channel[] = [];
 
         // Parse the complex channels.status response into simple Channel objects

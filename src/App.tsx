@@ -2,24 +2,25 @@
  * Root Application Component
  * Handles routing and global providers
  */
-import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
-import { Component, useEffect } from 'react';
-import type { ErrorInfo, ReactNode } from 'react';
-import { Toaster } from 'sonner';
-import i18n from './i18n';
-import { MainLayout } from './components/layout/MainLayout';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import type { ErrorInfo, ReactNode } from 'react';
+import { Component, useEffect } from 'react';
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { Toaster } from 'sonner';
+import { MainLayout } from './components/layout/MainLayout';
+import i18n from './i18n';
+import { applyGatewayTransportPreference } from './lib/api-client';
+import Bots from './pages/Bots';
+import { Channels } from './pages/Channels';
+import { Chat } from './pages/Chat';
+import { Cron } from './pages/Cron';
 import { Dashboard } from './pages/Dashboard';
 import { Models } from './pages/Models';
-import { Chat } from './pages/Chat';
-import { Channels } from './pages/Channels';
-import { Skills } from './pages/Skills';
-import { Cron } from './pages/Cron';
 import { Settings } from './pages/Settings';
 import { Setup } from './pages/Setup';
-import { useSettingsStore } from './stores/settings';
+import { Skills } from './pages/Skills';
 import { useGatewayStore } from './stores/gateway';
-import { applyGatewayTransportPreference } from './lib/api-client';
+import { useSettingsStore } from './stores/settings';
 
 
 /**
@@ -165,6 +166,7 @@ function App() {
           {/* Main application routes */}
           <Route element={<MainLayout />}>
             <Route path="/" element={<Chat />} />
+            <Route path="/bots" element={<Bots />} />
             <Route path="/models" element={<Models />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/channels" element={<Channels />} />
